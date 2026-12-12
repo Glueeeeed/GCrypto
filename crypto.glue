@@ -1,0 +1,17 @@
+/*g
+
+    GCrypt Library
+    Cryptography Library for Glue programming language
+    
+    Created By Glueeed 
+
+g*/
+
+externo func bool glue_crypto_random_bytes(Ptr<byte> output, int length);
+
+func bool randomBytes(Ptr<byte> output, int length) {
+    return glue_crypto_random_bytes(output, length);
+}
+
+
+
