@@ -1,3 +1,5 @@
+import core;
+
 /*g
 
     GCrypt Library
@@ -7,10 +9,47 @@
 
 g*/
 
-externo func bool glue_crypto_random_bytes(Ptr<byte> output, int length);
+externo func int? gcrypto_random_bytes(Ptr<byte> output, int length);
+externo func string gcrypto_to_base64(Ptr<byte> input, int length);
+externo func gcrypto_free(string value);
+externo func gcrypto_free_bytes(Ptr<byte> value);
+externo func int gcrypto_string_length(string val);
+externo func Ptr<byte> gcrypto_to_bytes(string val, Ptr<int> length, int valLength);
 
-func bool randomBytes(Ptr<byte> output, int length) {
-    return glue_crypto_random_bytes(output, length);
+
+func int? randomBytes(Ptr<byte> output, int length) {
+    if (length <= 0) {
+        return nulo("Length must be greater than 0");
+    }
+    return gcrypto_random_bytes(output, length);
+}
+
+func string toBase64(Ptr<byte> bytes, int length) {
+    if (length <= 0) {
+        abortar("Length must be greater than 0");
+    }
+    return gcrypto_to_base64(bytes,length);
+}
+
+func Ptr<byte> toBytes(string value, Ptr<int> length) {
+    int valLength = gcrypto_string_length(value);
+    if (valLength < 4) {
+        abortar("Invalid base64");
+    }
+    Ptr<byte> result = gcrypto_to_bytes(value,length,valLength);
+    if (*length == -1) {
+        abortar("Failed to convert base64 to bytes");
+    }
+
+    return result;
+}
+
+func wipeBase64(string val) {
+     gcrypto_free(val);
+}
+
+func wipeBytes(Ptr<byte> val) {
+    gcrypto_free_bytes(val);
 }
 
 
